@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>EventDispatcher Changelog</title>
+        <link>https://eventdispatcher.eeldev.com/changelog</link>
+        <description>Release notes for EventDispatcher</description>
+        <lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en</language>
+        <item>
+            <title><![CDATA[EventDispatcher 2.0.2]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/2-0-2</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/2-0-2</guid>
+            <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Deprecated the legacy event API in favor of Gameplay Tag events.]]></description>
+            <content:encoded><![CDATA[<p>The legacy event API is deprecated and will be removed in a future release. Use Gameplay Tag events for new integrations.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 2.0]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/2-0</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/2-0</guid>
+            <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added Gameplay Tag events, listener handles, bulk unregistration, and an asynchronous Blueprint node.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gameplay-tag-events">Gameplay Tag events<a href="https://eventdispatcher.eeldev.com/changelog/2-0#gameplay-tag-events" class="hash-link" aria-label="Direct link to Gameplay Tag events" title="Direct link to Gameplay Tag events" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Register Event</strong> and <strong>Invoke Event</strong> now accept a Gameplay Tag as the event identifier.</li>
+<li class="">Send a struct payload with <strong>Make Instanced Struct</strong> and unpack it with <strong>Get Instanced Struct Value</strong>.</li>
+<li class="">Turn on <strong>Include Child Tags</strong> to receive events below a parent tag. A listener for <code>Event.UI</code> can also receive <code>Event.UI.MenuOpened</code>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Invoking a Gameplay Tag event" src="https://eventdispatcher.eeldev.com/assets/images/gameplay-tag-events-sender-c8a102eb74bb4bbc5eff1958d3afd485.png" width="1189" height="391" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Registering a Gameplay Tag event listener" src="https://eventdispatcher.eeldev.com/assets/images/gameplay-tag-events-listener-9ddad5063d184b7d185b0fb42350b270.png" width="1365" height="676" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="listener-handles">Listener handles<a href="https://eventdispatcher.eeldev.com/changelog/2-0#listener-handles" class="hash-link" aria-label="Direct link to Listener handles" title="Direct link to Listener handles" translate="no">​</a></h2>
+<p><strong>Register Event</strong> returns a handle. Store it to remove that individual listener with <strong>Unregister Event By Handle</strong> or check whether it is still active with <strong>Is Event Handle Registered</strong>.</p>
+<p><img decoding="async" loading="lazy" alt="Blueprint nodes for listener handles" src="https://eventdispatcher.eeldev.com/assets/images/listener-handles-fd07b9e8e2b64a9e71d3eef8d9d6221a.png" width="1480" height="289" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="unregister-all-events-for-object">Unregister All Events For Object<a href="https://eventdispatcher.eeldev.com/changelog/2-0#unregister-all-events-for-object" class="hash-link" aria-label="Direct link to Unregister All Events For Object" title="Direct link to Unregister All Events For Object" translate="no">​</a></h2>
+<p>Remove an object's listeners across all event types in one call, for example during End Play or Destruct.</p>
+<p><img decoding="async" loading="lazy" alt="Unregister All Events For Object node" src="https://eventdispatcher.eeldev.com/assets/images/unregister-all-events-for-object-28c688d5406c68515c2b67b8ab5ade0a.png" width="793" height="273" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wait-for-event">Wait For Event<a href="https://eventdispatcher.eeldev.com/changelog/2-0#wait-for-event" class="hash-link" aria-label="Direct link to Wait For Event" title="Direct link to Wait For Event" translate="no">​</a></h2>
+<p>This asynchronous Blueprint node resumes execution when a Gameplay Tag event arrives. Configure it to fire once or continue listening, and use <strong>End Task</strong> to stop it.</p>
+<p><img decoding="async" loading="lazy" alt="Wait For Event Blueprint example" src="https://eventdispatcher.eeldev.com/assets/images/wait-for-event-43a4be7cfab16bfa3c45ed71075fec84.png" width="1254" height="1229" class="img_ev3q"></p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.8]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-8</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-8</guid>
+            <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Improved listener lifetime, queue behavior, and support for multiple game instances.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixes">Fixes<a href="https://eventdispatcher.eeldev.com/changelog/1-6-8#fixes" class="hash-link" aria-label="Direct link to Fixes" title="Direct link to Fixes" translate="no">​</a></h2>
+<ul>
+<li class="">Fixed an issue where <strong>Unregister Events</strong> blocked later events from being queued.</li>
+<li class="">Fixed crashes in <strong>Debug Event Manager</strong> for named events and when unregistering from inside a callback.</li>
+<li class="">Fixed issues with multiple game instances, including multiplayer Play In Editor.</li>
+<li class="">Payload objects stay alive until delivery to every listener.</li>
+<li class="">Events run in invocation order, and the queue can now hold more than 100 entries.</li>
+<li class="">Unregistering a listener cancels its pending calls. Listeners on destroyed objects are removed automatically.</li>
+<li class="">Duplicate callback registrations are ignored.</li>
+<li class="">Changes to <strong>Polling Rate</strong> take effect without restarting.</li>
+<li class="">Logs now warn about event type mismatches and registrations without a callback.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="additions">Additions<a href="https://eventdispatcher.eeldev.com/changelog/1-6-8#additions" class="hash-link" aria-label="Direct link to Additions" title="Direct link to Additions" translate="no">​</a></h2>
+<ul>
+<li class="">Added <strong>Dispatch Immediately</strong> and <strong>Dispatch While Paused</strong> project settings.</li>
+<li class="">Exposed <code>UEventIdentifier</code> to other C++ modules.</li>
+<li class="">Added <code>GetNumRegisteredEvents()</code> and <code>GetNumQueuedEvents()</code> to <code>UEventManager</code>.</li>
+<li class="">Added automation tests in the <code>EventDispatcherTests</code> editor module.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.6]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-6</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-6</guid>
+            <pubDate>Wed, 16 Nov 2022 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added compatibility with Unreal Engine 5.1.]]></description>
+            <content:encoded><![CDATA[<p>Added compatibility with Unreal Engine 5.1.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.5]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-5</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-5</guid>
+            <pubDate>Thu, 07 Apr 2022 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added compatibility with Unreal Engine 5.]]></description>
+            <content:encoded><![CDATA[<p>Added compatibility with Unreal Engine 5.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.5]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-5-named-events</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-5-named-events</guid>
+            <pubDate>Sat, 29 Jan 2022 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added an Unregister Event operation for named events.]]></description>
+            <content:encoded><![CDATA[<p>Added an <code>Unregister Event</code> operation for named events.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.4]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-4</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-4</guid>
+            <pubDate>Fri, 17 Dec 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Each processing interval now drains the entire incoming event queue. Previously, the dispatcher handled one event per interval.]]></description>
+            <content:encoded><![CDATA[<p>Each processing interval now drains the entire incoming event queue. Previously, the dispatcher handled one event per interval.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.2]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-2</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-2</guid>
+            <pubDate>Mon, 29 Nov 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[All invoke functions now accept an Optional Target parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.]]></description>
+            <content:encoded><![CDATA[<p>All invoke functions now accept an <code>Optional Target</code> parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.</p>
+<p><img decoding="async" loading="lazy" alt="Invoking a simple event on the game instance" src="https://eventdispatcher.eeldev.com/assets/images/invoke-on-game-instance-daabc14fde6ae926f45e09dc6edc2b25.png" width="1059" height="402" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Registering a simple event" src="https://eventdispatcher.eeldev.com/assets/images/register-targeted-event-4fdaa71c865b1fec02a99473a1d3fb0b.png" width="1047" height="635" class="img_ev3q"></p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.3]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-3</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-3</guid>
+            <pubDate>Mon, 29 Nov 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added named events. They use string identifiers and otherwise behave like object-identified events.]]></description>
+            <content:encoded><![CDATA[<p>Added named events. They use string identifiers and otherwise behave like object-identified events.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="registering-named-events">Registering named events<a href="https://eventdispatcher.eeldev.com/changelog/1-6-3#registering-named-events" class="hash-link" aria-label="Direct link to Registering named events" title="Direct link to Registering named events" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" alt="Registering named events" src="https://eventdispatcher.eeldev.com/assets/images/register-named-events-70c469d42345a0e1b703ed6cbd13de8b.png" width="1556" height="624" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="invoking-named-events">Invoking named events<a href="https://eventdispatcher.eeldev.com/changelog/1-6-3#invoking-named-events" class="hash-link" aria-label="Direct link to Invoking named events" title="Direct link to Invoking named events" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" alt="Invoking named events" src="https://eventdispatcher.eeldev.com/assets/images/invoke-named-events-768271a4f7e7893824755e45950948b8.png" width="1195" height="493" class="img_ev3q"></p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.1]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-1</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-1</guid>
+            <pubDate>Fri, 20 Aug 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added compatibility with Unreal Engine 4.27 without code changes.]]></description>
+            <content:encoded><![CDATA[<p>Added compatibility with Unreal Engine 4.27 without code changes.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.0]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-0</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-0</guid>
+            <pubDate>Sat, 29 May 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Enabled the plugin to compile with Unreal Engine 5 Early Access.]]></description>
+            <content:encoded><![CDATA[<p>Enabled the plugin to compile with Unreal Engine 5 Early Access.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.9]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-9</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-9</guid>
+            <pubDate>Tue, 13 Apr 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Fixed a scope-lock crash that could occur before EventDispatcher was initialized.]]></description>
+            <content:encoded><![CDATA[<p>Fixed a scope-lock crash that could occur before EventDispatcher was initialized.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.8]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-8</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-8</guid>
+            <pubDate>Fri, 09 Apr 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Renamed DefaultEngine to EventDispatcherEngineIni to resolve a build conflict with another plugin.]]></description>
+            <content:encoded><![CDATA[<p>Renamed <code>DefaultEngine</code> to <code>EventDispatcherEngineIni</code> to resolve a build conflict with another plugin.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.7]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-7</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-7</guid>
+            <pubDate>Wed, 07 Apr 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Fixed a bug that allowed event data to be overwritten.]]></description>
+            <content:encoded><![CDATA[<p>Fixed a bug that allowed event data to be overwritten.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.6]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-6</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-6</guid>
+            <pubDate>Sun, 04 Apr 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Fixed a startup crash when a construction script registered or invoked events.]]></description>
+            <content:encoded><![CDATA[<p>Fixed a startup crash when a construction script registered or invoked events.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.5]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-5</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-5</guid>
+            <pubDate>Tue, 30 Mar 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added safeguards for event operations across threads.]]></description>
+            <content:encoded><![CDATA[<p>Added safeguards for event operations across threads.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.4]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-4</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-4</guid>
+            <pubDate>Sat, 27 Mar 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Removed the logging toggle from EventDispatcher settings and added validation for the EventIdentifier object when registering events.]]></description>
+            <content:encoded><![CDATA[<p>Removed the logging toggle from EventDispatcher settings and added validation for the <code>EventIdentifier</code> object when registering events.</p>
+<p>Thanks to Mightyy for reporting the issue.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="logging">Logging<a href="https://eventdispatcher.eeldev.com/changelog/1-5-4#logging" class="hash-link" aria-label="Direct link to Logging" title="Direct link to Logging" translate="no">​</a></h2>
+<p>To enable verbose EventDispatcher logging, add this to <code>DefaultEngine.ini</code>.</p>
+<div class="language-ini codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#9CDCFE;--prism-background-color:#1E1E1E"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-ini codeBlock_bY9V thin-scrollbar" style="color:#9CDCFE;background-color:#1E1E1E"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#9CDCFE"><span class="token plain">[Core.log]</span><br></div><div class="token-line" style="color:#9CDCFE"><span class="token plain">LogEventDispatcher=Verbose</span><br></div></code></pre></div></div>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.3]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-3</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-3</guid>
+            <pubDate>Wed, 03 Mar 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Allowed a single EventIdentifier to be shared by multiple events.]]></description>
+            <content:encoded><![CDATA[<p>Allowed a single <code>EventIdentifier</code> to be shared by multiple events.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.2]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-2</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-2</guid>
+            <pubDate>Tue, 23 Feb 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Made event dispatch work while the game is paused and introduced EventIdentifier data assets.]]></description>
+            <content:encoded><![CDATA[<p>Made event dispatch work while the game is paused and introduced <code>EventIdentifier</code> data assets.</p>
+<p>Event registration now uses <code>EventIdentifier</code> objects in place of string identifiers. The new data asset provides those objects. Thanks to dean for suggesting this change.</p>
+<p><img decoding="async" loading="lazy" alt="EventIdentifier data asset" src="https://eventdispatcher.eeldev.com/assets/images/event-identifier-asset-df98beec0ce4305b9c04c30aad8332e2.png" width="298" height="238" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="EventIdentifier Blueprint example 1" src="https://eventdispatcher.eeldev.com/assets/images/event-identifier-example-1-fbfb12da564534c771a49ceb9e80f3e9.png" width="902" height="842" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="EventIdentifier Blueprint example 2" src="https://eventdispatcher.eeldev.com/assets/images/event-identifier-example-2-5739594a7c1f478a0d880f167366a5b9.png" width="782" height="586" class="img_ev3q"></p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.5.1]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-5-1</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-1</guid>
+            <pubDate>Tue, 05 Jan 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[Added support for iOS.]]></description>
+            <content:encoded><![CDATA[<p>Added support for iOS.</p>]]></content:encoded>
+        </item>
+    </channel>
+</rss>
