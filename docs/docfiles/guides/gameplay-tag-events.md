@@ -65,6 +65,8 @@ In the callback, use **Get Instanced Struct Value** on **Payload** and select yo
 ## Wait For Event
 **Wait For Event** is an async node that registers for you and fires its **On Event** output when the event is invoked.
 
+![The Wait For Event node with the Event Tag and Only Trigger Once inputs, and the Async Task, On Event, On Failed, Event Tag and Payload outputs](/img/blueprints/tag-wait-for-event-node.png)
+
 | Pin | Description |
 |---|---|
 | **Event Tag** | The tag to wait for |
