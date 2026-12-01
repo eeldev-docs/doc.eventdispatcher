@@ -10,8 +10,8 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.2a38c35a.css">
-<script src="/assets/js/runtime~main.389b69df.js" defer="defer"></script>
-<script src="/assets/js/main.f7730b73.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.0ccc0961.js" defer="defer"></script>
+<script src="/assets/js/main.089e7cee.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -38,7 +38,7 @@
 <p>All nodes are in the <strong>Event Dispatcher</strong> category and are also available as static C++ functions on <code>UEventManager</code>. The world context pin is filled in automatically in Blueprint.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="events">Events<a href="#events" class="hash-link" aria-label="Direct link to Events" title="Direct link to Events" translate="no">​</a></h2>
 <p>See <a class="" href="/docfiles/guides/gameplay-tag-events">Gameplay Tag Events</a>.</p>
-<table><thead><tr><th>Node</th><th>Pins</th></tr></thead><tbody><tr><td>Register Event</td><td><strong>Event Tag</strong>, <strong>Callback</strong> (Event Tag, Payload), <strong>Include Child Tags</strong> (advanced). Returns <strong>Handle</strong>.</td></tr><tr><td>Invoke Event</td><td><strong>Event Tag</strong>, <strong>Payload</strong> (Instanced Struct, optional), <strong>Optional Target</strong></td></tr><tr><td>Wait For Event</td><td><strong>Event Tag</strong>, <strong>Only Trigger Once</strong>, <strong>Include Child Tags</strong> (advanced). Outputs <strong>Async Task</strong> and <strong>On Event</strong> (Event Tag, Payload).</td></tr><tr><td>End Task</td><td><strong>Target</strong> is the <strong>Async Task</strong> of a <strong>Wait For Event</strong>. Stops the wait.</td></tr></tbody></table>
+<table><thead><tr><th>Node</th><th>Pins</th></tr></thead><tbody><tr><td>Register Event</td><td><strong>Event Tag</strong>, <strong>Callback</strong> (Event Tag, Payload), <strong>Include Child Tags</strong> (advanced). Returns <strong>Handle</strong>.</td></tr><tr><td>Invoke Event</td><td><strong>Event Tag</strong>, <strong>Payload</strong> (Instanced Struct, optional), <strong>Optional Target</strong></td></tr><tr><td>Wait For Event</td><td><strong>Event Tag</strong>, <strong>Only Trigger Once</strong>, <strong>Include Child Tags</strong> (advanced). Outputs <strong>Async Task</strong>, <strong>On Event</strong> (Event Tag, Payload) and <strong>On Failed</strong> (Event Tag) when the wait could not start.</td></tr><tr><td>End Task</td><td><strong>Target</strong> is the <strong>Async Task</strong> of a <strong>Wait For Event</strong>. Stops the wait.</td></tr></tbody></table>
 <p>By default the callbacks run on the next poll, see <a class="" href="/docfiles/concepts/dispatching">Dispatching and Timing</a>. See <a class="" href="/docfiles/guides/targeting">Targeting a Listener</a> for <strong>Optional Target</strong>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="unregister">Unregister<a href="#unregister" class="hash-link" aria-label="Direct link to Unregister" title="Direct link to Unregister" translate="no">​</a></h2>
 <table><thead><tr><th>Node</th><th>Pins</th><th>Removes</th></tr></thead><tbody><tr><td>Unregister Event By Handle</td><td><strong>Handle</strong></td><td>The listener the handle refers to. Resets the handle.</td></tr><tr><td>Unregister All Events For Object</td><td><strong>Object</strong></td><td>Every listener <strong>Object</strong> registered, for any event</td></tr><tr><td>Unregister Events</td><td></td><td>All listeners and all queued events</td></tr><tr><td>Is Event Handle Registered</td><td><strong>Handle</strong></td><td>Nothing. Returns whether the listener is still registered.</td></tr></tbody></table>

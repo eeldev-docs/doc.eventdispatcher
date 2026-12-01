@@ -10,8 +10,8 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.2a38c35a.css">
-<script src="/assets/js/runtime~main.389b69df.js" defer="defer"></script>
-<script src="/assets/js/main.f7730b73.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.0ccc0961.js" defer="defer"></script>
+<script src="/assets/js/main.089e7cee.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -73,7 +73,9 @@
 <p><img decoding="async" loading="lazy" alt="Is Event Handle Registered on Quest Handle into a Branch, which calls Unregister Event By Handle on True" src="/assets/images/tag-unregister-by-handle-70d17a0d9144035d6cb42ca41f6d7395.png" width="1509" height="289" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wait-for-event">Wait For Event<a href="#wait-for-event" class="hash-link" aria-label="Direct link to Wait For Event" title="Direct link to Wait For Event" translate="no">​</a></h2>
 <p><strong>Wait For Event</strong> is an async node that registers for you and fires its <strong>On Event</strong> output when the event is invoked.</p>
-<table><thead><tr><th>Pin</th><th>Description</th></tr></thead><tbody><tr><td><strong>Event Tag</strong></td><td>The tag to wait for</td></tr><tr><td><strong>Only Trigger Once</strong></td><td>On (default): stop after the first event. Off: keep firing until <strong>End Task</strong> is called.</td></tr><tr><td><strong>Include Child Tags</strong></td><td>Also fire for child tags (advanced pin)</td></tr><tr><td><strong>Async Task</strong></td><td>The running wait. Store it in a variable to call <strong>End Task</strong> later.</td></tr><tr><td><strong>On Event</strong></td><td>Fires with <strong>Event Tag</strong> and <strong>Payload</strong></td></tr></tbody></table>
+<p><img decoding="async" loading="lazy" alt="The Wait For Event node with the Event Tag and Only Trigger Once inputs, and the Async Task, On Event, On Failed, Event Tag and Payload outputs" src="/assets/images/tag-wait-for-event-node-3bc845a286bf11f9bad718d2ad8df055.png" width="387" height="327" class="img_ev3q"></p>
+<table><thead><tr><th>Pin</th><th>Description</th></tr></thead><tbody><tr><td><strong>Event Tag</strong></td><td>The tag to wait for</td></tr><tr><td><strong>Only Trigger Once</strong></td><td>On (default): stop after the first event. Off: keep firing until <strong>End Task</strong> is called.</td></tr><tr><td><strong>Include Child Tags</strong></td><td>Also fire for child tags (advanced pin)</td></tr><tr><td><strong>Async Task</strong></td><td>The running wait. Store it in a variable to call <strong>End Task</strong> later.</td></tr><tr><td><strong>On Event</strong></td><td>Fires with <strong>Event Tag</strong> and <strong>Payload</strong></td></tr><tr><td><strong>On Failed</strong></td><td>Fires instead of <strong>On Event</strong> if the wait could not start. <strong>Payload</strong> is empty.</td></tr></tbody></table>
+<p><strong>On Failed</strong> fires right away, before the execution output after the node continues. It means the wait never started, for example because <strong>Event Tag</strong> is empty or no Event Manager was found for the world context. The task has already ended when <strong>On Failed</strong> fires.</p>
 <p>The wait stops automatically when the Blueprint that started it is destroyed. To stop a repeating wait earlier, save <strong>Async Task</strong> in a variable and call <strong>End Task</strong> on it.</p>
 <p><img decoding="async" loading="lazy" alt="Wait For Event on BeginPlay with Event.Quest.Completed and Only Trigger Once off, saving Async Task in Wait Task and printing the Event Tag on every event. A Custom Event StopWaiting calls End Task on Wait Task" src="/assets/images/tag-wait-for-event-3c466eabadd29a705e904bcf23e9c9ce.png" width="1247" height="842" class="img_ev3q"></p>
 <p><strong>Unregister All Events For Object</strong> also removes the listeners of every <strong>Wait For Event</strong> that the object started, so those waits never fire again.</p>

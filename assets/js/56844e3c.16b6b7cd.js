@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkwebsite=self.webpackChunkwebsite||[]).push([[2061],{9334:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/changelog/page/3","page":3,"postsPerPage":10,"totalPages":3,"totalCount":28,"previousPage":"/changelog/page/2","blogDescription":"Release notes for EventDispatcher","blogTitle":"EventDispatcher Changelog"}}')}}]);

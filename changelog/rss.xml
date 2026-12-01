@@ -4,10 +4,29 @@
         <title>EventDispatcher Changelog</title>
         <link>https://eventdispatcher.eeldev.com/changelog</link>
         <description>Release notes for EventDispatcher</description>
-        <lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[EventDispatcher 2.0.3]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/2-0-3</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/2-0-3</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Wait For Event gets an On Failed output and ends reliably when its listener goes away.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="additions">Additions<a href="https://eventdispatcher.eeldev.com/changelog/2-0-3#additions" class="hash-link" aria-label="Direct link to Additions" title="Direct link to Additions" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Wait For Event</strong> has a new <strong>On Failed</strong> output. It fires when the wait could not start, for example when <strong>Event Tag</strong> is empty or no Event Manager is available for the world context. Before, the node ended without any output.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="The Wait For Event node with the new On Failed output" src="https://eventdispatcher.eeldev.com/assets/images/tag-wait-for-event-node-3bc845a286bf11f9bad718d2ad8df055.png" width="387" height="327" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixes">Fixes<a href="https://eventdispatcher.eeldev.com/changelog/2-0-3#fixes" class="hash-link" aria-label="Direct link to Fixes" title="Direct link to Fixes" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Wait For Event</strong> now ends when its listener is removed by <strong>Unregister Events</strong> or <strong>Unregister All Events For Object</strong>, when its world context object is destroyed, or when the owning Actor ends play. Before, the task could stay alive without ever firing again.</li>
+<li class="">A <strong>Wait For Event</strong> with <strong>Only Trigger Once</strong> fires exactly once, even if the event is invoked again from inside its own <strong>On Event</strong>.</li>
+<li class="">An empty <strong>Event Tag</strong> on <strong>Wait For Event</strong> logs a warning instead of triggering an ensure.</li>
+<li class="">Added automation tests for Gameplay Tag events and <strong>Wait For Event</strong>.</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[EventDispatcher 2.0.2]]></title>
             <link>https://eventdispatcher.eeldev.com/changelog/2-0-2</link>
@@ -99,16 +118,6 @@
             <content:encoded><![CDATA[<p>Each processing interval now drains the entire incoming event queue. Previously, the dispatcher handled one event per interval.</p>]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[EventDispatcher 1.6.2]]></title>
-            <link>https://eventdispatcher.eeldev.com/changelog/1-6-2</link>
-            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-2</guid>
-            <pubDate>Mon, 29 Nov 2021 00:00:00 GMT</pubDate>
-            <description><![CDATA[All invoke functions now accept an Optional Target parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.]]></description>
-            <content:encoded><![CDATA[<p>All invoke functions now accept an <code>Optional Target</code> parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.</p>
-<p><img decoding="async" loading="lazy" alt="Invoking a simple event on the game instance" src="https://eventdispatcher.eeldev.com/assets/images/invoke-on-game-instance-daabc14fde6ae926f45e09dc6edc2b25.png" width="1059" height="402" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="Registering a simple event" src="https://eventdispatcher.eeldev.com/assets/images/register-targeted-event-4fdaa71c865b1fec02a99473a1d3fb0b.png" width="1047" height="635" class="img_ev3q"></p>]]></content:encoded>
-        </item>
-        <item>
             <title><![CDATA[EventDispatcher 1.6.3]]></title>
             <link>https://eventdispatcher.eeldev.com/changelog/1-6-3</link>
             <guid>https://eventdispatcher.eeldev.com/changelog/1-6-3</guid>
@@ -119,6 +128,16 @@
 <p><img decoding="async" loading="lazy" alt="Registering named events" src="https://eventdispatcher.eeldev.com/assets/images/register-named-events-70c469d42345a0e1b703ed6cbd13de8b.png" width="1556" height="624" class="img_ev3q"></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="invoking-named-events">Invoking named events<a href="https://eventdispatcher.eeldev.com/changelog/1-6-3#invoking-named-events" class="hash-link" aria-label="Direct link to Invoking named events" title="Direct link to Invoking named events" translate="no">​</a></h3>
 <p><img decoding="async" loading="lazy" alt="Invoking named events" src="https://eventdispatcher.eeldev.com/assets/images/invoke-named-events-768271a4f7e7893824755e45950948b8.png" width="1195" height="493" class="img_ev3q"></p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[EventDispatcher 1.6.2]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-2</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-2</guid>
+            <pubDate>Mon, 29 Nov 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[All invoke functions now accept an Optional Target parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.]]></description>
+            <content:encoded><![CDATA[<p>All invoke functions now accept an <code>Optional Target</code> parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.</p>
+<p><img decoding="async" loading="lazy" alt="Invoking a simple event on the game instance" src="https://eventdispatcher.eeldev.com/assets/images/invoke-on-game-instance-daabc14fde6ae926f45e09dc6edc2b25.png" width="1059" height="402" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Registering a simple event" src="https://eventdispatcher.eeldev.com/assets/images/register-targeted-event-4fdaa71c865b1fec02a99473a1d3fb0b.png" width="1047" height="635" class="img_ev3q"></p>]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[EventDispatcher 1.6.1]]></title>
@@ -207,14 +226,6 @@
 <p><img decoding="async" loading="lazy" alt="EventIdentifier data asset" src="https://eventdispatcher.eeldev.com/assets/images/event-identifier-asset-df98beec0ce4305b9c04c30aad8332e2.png" width="298" height="238" class="img_ev3q"></p>
 <p><img decoding="async" loading="lazy" alt="EventIdentifier Blueprint example 1" src="https://eventdispatcher.eeldev.com/assets/images/event-identifier-example-1-fbfb12da564534c771a49ceb9e80f3e9.png" width="902" height="842" class="img_ev3q"></p>
 <p><img decoding="async" loading="lazy" alt="EventIdentifier Blueprint example 2" src="https://eventdispatcher.eeldev.com/assets/images/event-identifier-example-2-5739594a7c1f478a0d880f167366a5b9.png" width="782" height="586" class="img_ev3q"></p>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[EventDispatcher 1.5.1]]></title>
-            <link>https://eventdispatcher.eeldev.com/changelog/1-5-1</link>
-            <guid>https://eventdispatcher.eeldev.com/changelog/1-5-1</guid>
-            <pubDate>Tue, 05 Jan 2021 00:00:00 GMT</pubDate>
-            <description><![CDATA[Added support for iOS.]]></description>
-            <content:encoded><![CDATA[<p>Added support for iOS.</p>]]></content:encoded>
         </item>
     </channel>
 </rss>
