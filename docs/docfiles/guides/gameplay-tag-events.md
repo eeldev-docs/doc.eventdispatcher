@@ -72,6 +72,9 @@ In the callback, use **Get Instanced Struct Value** on **Payload** and select yo
 | **Include Child Tags** | Also fire for child tags (advanced pin) |
 | **Async Task** | The running wait. Store it in a variable to call **End Task** later. |
 | **On Event** | Fires with **Event Tag** and **Payload** |
+| **On Failed** | Fires instead of **On Event** if the wait could not start. **Payload** is empty. |
+
+**On Failed** fires right away, before the execution output after the node continues. It means the wait never started, for example because **Event Tag** is empty or no Event Manager was found for the world context. The task has already ended when **On Failed** fires.
 
 The wait stops automatically when the Blueprint that started it is destroyed. To stop a repeating wait earlier, save **Async Task** in a variable and call **End Task** on it.
 

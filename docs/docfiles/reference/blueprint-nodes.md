@@ -14,7 +14,7 @@ See [Gameplay Tag Events](/docfiles/guides/gameplay-tag-events).
 |---|---|
 | Register Event | **Event Tag**, **Callback** (Event Tag, Payload), **Include Child Tags** (advanced). Returns **Handle**. |
 | Invoke Event | **Event Tag**, **Payload** (Instanced Struct, optional), **Optional Target** |
-| Wait For Event | **Event Tag**, **Only Trigger Once**, **Include Child Tags** (advanced). Outputs **Async Task** and **On Event** (Event Tag, Payload). |
+| Wait For Event | **Event Tag**, **Only Trigger Once**, **Include Child Tags** (advanced). Outputs **Async Task**, **On Event** (Event Tag, Payload) and **On Failed** (Event Tag) when the wait could not start. |
 | End Task | **Target** is the **Async Task** of a **Wait For Event**. Stops the wait. |
 
 By default the callbacks run on the next poll, see [Dispatching and Timing](/docfiles/concepts/dispatching). See [Targeting a Listener](/docfiles/guides/targeting) for **Optional Target**.
