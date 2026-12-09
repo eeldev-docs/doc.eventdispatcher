@@ -118,6 +118,16 @@
             <content:encoded><![CDATA[<p>Each processing interval now drains the entire incoming event queue. Previously, the dispatcher handled one event per interval.</p>]]></content:encoded>
         </item>
         <item>
+            <title><![CDATA[EventDispatcher 1.6.2]]></title>
+            <link>https://eventdispatcher.eeldev.com/changelog/1-6-2</link>
+            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-2</guid>
+            <pubDate>Mon, 29 Nov 2021 00:00:00 GMT</pubDate>
+            <description><![CDATA[All invoke functions now accept an Optional Target parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.]]></description>
+            <content:encoded><![CDATA[<p>All invoke functions now accept an <code>Optional Target</code> parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.</p>
+<p><img decoding="async" loading="lazy" alt="Invoking a simple event on the game instance" src="https://eventdispatcher.eeldev.com/assets/images/invoke-on-game-instance-daabc14fde6ae926f45e09dc6edc2b25.png" width="1059" height="402" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Registering a simple event" src="https://eventdispatcher.eeldev.com/assets/images/register-targeted-event-4fdaa71c865b1fec02a99473a1d3fb0b.png" width="1047" height="635" class="img_ev3q"></p>]]></content:encoded>
+        </item>
+        <item>
             <title><![CDATA[EventDispatcher 1.6.3]]></title>
             <link>https://eventdispatcher.eeldev.com/changelog/1-6-3</link>
             <guid>https://eventdispatcher.eeldev.com/changelog/1-6-3</guid>
@@ -128,16 +138,6 @@
 <p><img decoding="async" loading="lazy" alt="Registering named events" src="https://eventdispatcher.eeldev.com/assets/images/register-named-events-70c469d42345a0e1b703ed6cbd13de8b.png" width="1556" height="624" class="img_ev3q"></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="invoking-named-events">Invoking named events<a href="https://eventdispatcher.eeldev.com/changelog/1-6-3#invoking-named-events" class="hash-link" aria-label="Direct link to Invoking named events" title="Direct link to Invoking named events" translate="no">​</a></h3>
 <p><img decoding="async" loading="lazy" alt="Invoking named events" src="https://eventdispatcher.eeldev.com/assets/images/invoke-named-events-768271a4f7e7893824755e45950948b8.png" width="1195" height="493" class="img_ev3q"></p>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[EventDispatcher 1.6.2]]></title>
-            <link>https://eventdispatcher.eeldev.com/changelog/1-6-2</link>
-            <guid>https://eventdispatcher.eeldev.com/changelog/1-6-2</guid>
-            <pubDate>Mon, 29 Nov 2021 00:00:00 GMT</pubDate>
-            <description><![CDATA[All invoke functions now accept an Optional Target parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.]]></description>
-            <content:encoded><![CDATA[<p>All invoke functions now accept an <code>Optional Target</code> parameter. Set it to invoke the event on a specific bound object, such as the game instance. Existing event registrations require no changes.</p>
-<p><img decoding="async" loading="lazy" alt="Invoking a simple event on the game instance" src="https://eventdispatcher.eeldev.com/assets/images/invoke-on-game-instance-daabc14fde6ae926f45e09dc6edc2b25.png" width="1059" height="402" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="Registering a simple event" src="https://eventdispatcher.eeldev.com/assets/images/register-targeted-event-4fdaa71c865b1fec02a99473a1d3fb0b.png" width="1047" height="635" class="img_ev3q"></p>]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[EventDispatcher 1.6.1]]></title>
