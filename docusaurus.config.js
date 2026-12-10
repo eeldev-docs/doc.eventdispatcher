@@ -54,6 +54,9 @@ const config = {
             description: 'Release notes for EventDispatcher',
           },
         },
+        googleTagManager: {
+          containerId: 'GTM-K8DNVFGP',
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
